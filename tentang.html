@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Sistem - Smart Water Level Monitoring</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-hover: #192540;
+      --border-color: #233152;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding-bottom: 32px;
+    }
+
+    /* Header & Navigasi */
+    header {
+      background-color: rgba(19, 28, 49, 0.9);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background-color: var(--bg-card-hover);
+      color: var(--text-primary);
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--accent-blue);
+      background-color: #1e2d4d;
+    }
+
+    /* Kontainer Utama */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 24px 0;
+    }
+
+    .hero {
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 820px;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* Diagram Alur Sistem */
+    .flow-wrapper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 48px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .flow-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-blue);
+    }
+
+    .step-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+    }
+
+    .flow-step h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .flow-step p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .flow-tech {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.78rem;
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    /* Grid Komponen Hardware */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Tabel Spesifikasi & Threshold */
+    .table-wrapper {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-bottom: 48px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background-color: rgba(35, 49, 82, 0.55);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      padding: 14px 18px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(35, 49, 82, 0.5);
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(25, 37, 64, 0.6);
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-normal {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--accent-emerald);
+    }
+
+    .status-warning {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+    }
+
+    .status-critical {
+      background-color: rgba(244, 63, 94, 0.15);
+      color: var(--accent-rose);
+    }
+
+    .status-overflow {
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+    }
+
+    /* Detail Mekanisme Kerja */
+    .mechanism-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+
+    .mechanism-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mechanism-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .num-circle {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: rgba(56, 189, 248, 0.18);
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .mechanism-list strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .mechanism-list span {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Footer Logo & Dept. ENGINEERING */
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 24px 0;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .dept-branding {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .dept-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .dept-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+    }
+
+    /* Responsif Mobile & Tablet */
+    @media (max-width: 900px) {
+      .flow-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">Smart Water Level Monitoring</div>
+      <a href="index.html" class="btn-back">&larr; Kembali</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Tentang Sistem Pemantauan Groundtank</h1>
+      <p>
+        Sistem ini dirancang untuk memantau ketinggian permukaan dan estimasi volume air pada tangki bawah tanah (groundtank) secara otomatis dan jarak jauh, sehingga kondisi ketersediaan air dapat diawasi secara online dimanapun dan kapanpun .
+      </p>
+    </section>
+
+    <!-- Bagian 1: Diagram Alur End-to-End -->
+    <h2 class="section-title">Diagram Alur Kerja Sistem (End-to-End)</h2>
+    <div class="flow-wrapper">
+      <div class="flow-step">
+        <div>
+          <span class="step-badge">Tahap 1</span>
+          <h3>Sensor Groundtank</h3>
+          <p>Sensor ultrasonik dipasang di atas bibir groundtank dan memancarkan gelombang suara ke permukaan air untuk mengukur jarak ruang kosong tangki.</p>
+        </div>
+        <div class="flow-tech">JSN-SR04T</div>
+      </div>
+
+      <div class="flow-step">
+        <div>
+          <span class="step-badge">Tahap 2</span>
+          <h3>Node Pengirim</h3>
+          <p>Mikrokontroler membaca pulsa jarak dari sensor, lalu menghitung tinggi air aktual serta persentase kapasitas tangki.</p>
+        </div>
+        <div class="flow-tech">ESP32 DEVKIT</div>
+      </div>
+
+      <div class="flow-step">
+        <div>
+          <span class="step-badge">Tahap 3</span>
+          <h3>Gateway Penerima</h3>
+          <p>Data dari setiap node tangki dikirim secara nirkabel ke unit pusat, lalu diteruskan melalui koneksi internet Wi-Fi ke server penyimpanan.</p>
+        </div>
+        <div class="flow-tech">ESP-NOW &rarr; ESP32 Master</div>
+      </div>
+
+      <div class="flow-step">
+        <div>
+          <span class="step-badge">Tahap 4</span>
+          <h3>Cloud & Logging</h3>
+          <p>Data ketinggian, volume, dan waktu pembaruan dicatat secara berkala dan otomatis ke Google Sheets agar riwayat data tersimpan aman dan siap diakses API.</p>
+        </div>
+        <div class="flow-tech">Google Sheets / Cloud API</div>
+      </div>
+
+      <div class="flow-step">
+        <div>
+          <span class="step-badge">Tahap 5</span>
+          <h3>Dashboard Web</h3>
+          <p>Antarmuka web mengambil data terbaru dari Google Sheets dan menampilkannya dalam bentuk indikator visual level air secara real-time.</p>
+        </div>
+        <div class="flow-tech">HTML, CSS, JS &bull; Vercel</div>
+      </div>
+    </div>
+
+    <!-- Bagian 2: Komponen Perangkat Keras -->
+    <h2 class="section-title">Komponen Utama yang Dibutuhkan</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <h3>1. Sensor Ultrasonik Tahan Air</h3>
+        <p>Menggunakan tipe JSN-SR04T dengan probe kedap air agar tahan terhadap kelembapan tinggi di dalam ruang groundtank yang tertutup.</p>
+      </div>
+
+      <div class="card">
+        <h3>2. Mikrokontroler ESP32</h3>
+        <p>Berfungsi sebagai unit pemroses di sisi groundtank (Sender) maupun penerima pusat (Master) yang mendukung komunikasi ESP-NOW dan Wi-Fi.</p>
+      </div>
+
+      <div class="card">
+        <h3>3. Modul Catu Daya & Proteksi</h3>
+        <p>Adaptor DC 5V teregulasi beserta boks panel kedap cipratan untuk menjaga kestabilan tegangan sensor dan keawetan rangkaian elektronik.</p>
+      </div>
+    </div>
+
+    <!-- Bagian 3: Tabel Spesifikasi Teknis Dimensi & Kapasitas -->
+    <h2 class="section-title">Spesifikasi Teknis Dimensi & Kapasitas Tangki</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Unit Tangki</th>
+            <th>Dimensi (Luas &times; Tinggi)</th>
+            <th>Tinggi Air Maksimal</th>
+            <th>Deadband Sensor</th>
+            <th>Kapasitas Total</th>
+            <th>Node Sensor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Groundtank 1 (Cadangan)</strong></td>
+            <td>161,55 m&sup2; &times; 4 m</td>
+            <td>370 cm</td>
+            <td>30 cm</td>
+            <td><strong>646,20 m&sup3;</strong></td>
+            <td>ESP32 Node #1</td>
+          </tr>
+          <tr>
+            <td><strong>Groundtank 2 (Distribusi)</strong></td>
+            <td>198,59 m&sup2; &times; 4 m</td>
+            <td>370 cm</td>
+            <td>30 cm</td>
+            <td><strong>794,36 m&sup3;</strong></td>
+            <td>ESP32 Node #2</td>
+          </tr>
+          <tr>
+            <td><strong>Groundtank 3 (Konsumsi)</strong></td>
+            <td>53,86 m&sup2; &times; 4 m</td>
+            <td>370 cm</td>
+            <td>30 cm</td>
+            <td><strong>215,44 m&sup3;</strong></td>
+            <td>ESP32 Node #3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bagian 4: Tabel Batas Ambang Level Alarm -->
+    <h2 class="section-title">Batas Ambang Level & Status Alarm</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Status Indikator</th>
+            <th>Rentang Persentase</th>
+            <th>Estimasi Ketinggian</th>
+            <th>Kondisi & Tindakan Operasional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="status-pill status-overflow">Penuh / High Level</span></td>
+            <td><strong>&ge; 90% &ndash; 100%</strong></td>
+            <td>&ge; 333 cm</td>
+            <td>Kapasitas penuh. Hentikan pengisian pompa masuk untuk mencegah air meluap ke ruang pompa dan ruang Chiller.</td>
+          </tr>
+          <tr>
+            <td><span class="status-pill status-normal">Normal / Aman</span></td>
+            <td><strong>40% &ndash; 89%</strong></td>
+            <td>148 cm &ndash; 332 cm</td>
+            <td>Suplai air berada dalam batas operasional ideal untuk distribusi gedung/area.</td>
+          </tr>
+          <tr>
+            <td><span class="status-pill status-warning">Siaga / Low Level</span></td>
+            <td><strong>20% &ndash; 39%</strong></td>
+            <td>74 cm &ndash; 147 cm</td>
+            <td>Cadangan air mulai menipis. Segera jadwalkan pembelian air bersih atau aktifkan pengisian ulang air deepwell.</td>
+          </tr>
+          <tr>
+            <td><span class="status-pill status-critical">Kritis / Dry-Run Alert</span></td>
+            <td><strong>&lt; 20%</strong></td>
+            <td>&lt; 74 cm</td>
+            <td>Level air sangat rendah. Matikan pompa distribusi secara otomatis untuk mencegah pompa bekerja kering (dry-run).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bagian 5: Penjelasan Logika Perhitungan -->
+    <h2 class="section-title">Bagaimana Data Diolah Hingga Tampil di Web</h2>
+    <div class="mechanism-box">
+      <ul class="mechanism-list">
+        <li>
+          <div class="num-circle">1</div>
+          <div>
+            <strong>Konversi Jarak Menjadi Tinggi Air & Volume</strong>
+            <span>Tinggi air aktual dihitung dengan mengurangi jarak dasar groundtank ke sensor dengan jarak pantulan ultrasonik, kemudian dikalikan luas alas groundtank (Panjang &times; Lebar) untuk menghasilkan estimasi volume air.</span>
+          </div>
+        </li>
+        <li>
+          <div class="num-circle">2</div>
+          <div>
+            <strong>Penyaringan Data (Filtering)</strong>
+            <span>Firmware pada ESP32 mengambil beberapa sampel pembacaan beruntun dan membuang nilai lonjakan ekstrem sebelum mengirim hasil akhir agar angka di dashboard tetap stabil.</span>
+          </div>
+        </li>
+        <li>
+          <div class="num-circle">3</div>
+          <div>
+            <strong>Sinkronisasi Otomatis ke Dashboard</strong>
+            <span>Halaman web menjalankan skrip pengambilan data (fetch) secara berkala dari endpoint Google Sheets, memperbarui grafik tangki, persentase volume, serta status indikator warna ketika waktu hitung mundur (countdown) selesai.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="dept-branding">
+      <img src="logo.festlink.webp" alt="Logo Dept. ENGINEERING" class="dept-logo">
+      <span class="dept-badge">Dept. ENGINEERING</span>
+    </div>
+  </footer>
+
+</body>
+</html>
